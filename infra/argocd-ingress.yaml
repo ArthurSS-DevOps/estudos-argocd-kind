@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"nginx.ingress.kubernetes.io/backend-protocol":"HTTPS"},"name":"argocd-ingress","namespace":"argocd"},"spec":{"ingressClassName":"nginx","rules":[{"host":"argo.local","http":{"paths":[{"backend":{"service":{"name":"argocd-server","port":{"number":443}}},"path":"/","pathType":"Prefix"}]}}]}}
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+  creationTimestamp: "2026-12-13T09:45:02Z"
+  generation: 1
+  name: argocd-ingress
+  namespace: argocd
+  resourceVersion: "12455"
+  uid: 2254958e-097a-4a4c-973f-0fa15a1e773a
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: argo.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: argocd-server
+            port:
+              number: 443
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - hostname: localhost
