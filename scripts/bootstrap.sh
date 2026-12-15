@@ -26,12 +26,13 @@ kubectl wait --namespace ingress-nginx \
   --selector=app.kubernetes.io/component=controller \
   --timeout=180s
 
-# 2. Argo CD
+# 2. Argo CD (em modo HTTP para funcionar atrás do Ingress local)
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply --server-side --force-conflicts -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-kubectl wait --namespace argocd \
-  --for=condition=available deployment/argocd-server \
-  --timeout=240s
+kubectl patch configmap argocd-cmd-params-cm -n argocd \
+  --type merge -p '{"data":{"server.insecure":"true"}}'
+kubectl rollout restart deployment argocd-server -n argocd
+kubectl rollout status deployment argocd-server -n argocd --timeout=240s
 
 # 3. Monitoramento (Prometheus + Grafana + Alertmanager) via Helm
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
