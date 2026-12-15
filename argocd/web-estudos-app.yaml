@@ -1,155 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  annotations:
-    argocd.argoproj.io/hydrate: normal
-    argocd.argoproj.io/hydrate-timestamp: "2026-12-13T00:31:00.61785438Z"
-  creationTimestamp: "2026-12-13T00:09:52Z"
-  generation: 77
   name: web-estudos
   namespace: argocd
-  resourceVersion: "12856"
-  uid: 1f9d15fc-89da-49fa-9c26-e18adf4a9d25
 spec:
-  destination:
-    namespace: default
-    server: https://kubernetes.default.svc
   project: default
   source:
-    path: app
     repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
     targetRevision: main
+    path: app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
   syncPolicy:
     automated:
       enabled: true
       prune: true
       selfHeal: true
-status:
-  controllerNamespace: argocd
-  health:
-    lastTransitionTime: "2026-12-13T00:21:33Z"
-    status: Healthy
-  history:
-  - deployStartedAt: "2026-12-13T00:09:54Z"
-    deployedAt: "2026-12-13T00:09:54Z"
-    id: 0
-    initiatedBy:
-      automated: true
-    revision: 6e365154e64aa25f0aca8b43076fb591c4ee6f3b
-    source:
-      path: app
-      repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-      targetRevision: main
-  - deployStartedAt: "2026-12-13T00:13:02Z"
-    deployedAt: "2026-12-13T00:13:02Z"
-    id: 1
-    initiatedBy:
-      automated: true
-    revision: 9a818389d7eb6f121a348a67d700ba294bc43890
-    source:
-      path: app
-      repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-      targetRevision: main
-  - deployStartedAt: "2026-12-13T00:26:04Z"
-    deployedAt: "2026-12-13T00:26:05Z"
-    id: 2
-    initiatedBy:
-      automated: true
-    revision: 5fd860c6c7bca49699f653fa9b4f3bcbacd77a24
-    source:
-      path: app
-      repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-      targetRevision: main
-  - deployStartedAt: "2026-12-13T00:31:03Z"
-    deployedAt: "2026-12-13T00:31:03Z"
-    id: 3
-    initiatedBy:
-      automated: true
-    revision: ad85ef61baf3ec749362de4fada1dbb761907e3e
-    source:
-      path: app
-      repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-      targetRevision: main
-  operationState:
-    finishedAt: "2026-12-13T00:31:03Z"
-    message: successfully synced (all tasks run)
-    operation:
-      initiatedBy:
-        automated: true
-      retry:
-        limit: 5
-      sync:
-        prune: true
-        revision: ad85ef61baf3ec749362de4fada1dbb761907e3e
-        source:
-          path: app
-          repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-          targetRevision: main
-    phase: Succeeded
-    startedAt: "2026-12-13T00:31:03Z"
-    syncResult:
-      resources:
-      - group: ""
-        hookPhase: Succeeded
-        kind: ConfigMap
-        message: pruned
-        name: config-estudos
-        namespace: default
-        status: Pruned
-        syncPhase: Sync
-        version: v1
-      - group: ""
-        hookPhase: Running
-        kind: Service
-        message: service/web-estudos unchanged
-        name: web-estudos
-        namespace: default
-        status: Synced
-        syncPhase: Sync
-        version: v1
-      - group: apps
-        hookPhase: Running
-        images:
-        - nginx:alpine
-        kind: Deployment
-        message: deployment.apps/web-estudos unchanged
-        name: web-estudos
-        namespace: default
-        status: Synced
-        syncPhase: Sync
-        version: v1
-      revision: ad85ef61baf3ec749362de4fada1dbb761907e3e
-      source:
-        path: app
-        repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-        targetRevision: main
-  reconciledAt: "2026-12-13T09:49:01Z"
-  resourceHealthSource: appTree
-  resources:
-  - kind: Service
-    name: web-estudos
-    namespace: default
-    status: Synced
-    version: v1
-  - group: apps
-    kind: Deployment
-    name: web-estudos
-    namespace: default
-    status: Synced
-    version: v1
-  sourceHydrator: {}
-  sourceType: Directory
-  summary:
-    images:
-    - nginx:alpine
-  sync:
-    comparedTo:
-      destination:
-        namespace: default
-        server: https://kubernetes.default.svc
-      source:
-        path: app
-        repoURL: https://github.com/ArthurSS-DevOps/estudos-argocd-kind
-        targetRevision: main
-    revision: ad85ef61baf3ec749362de4fada1dbb761907e3e
-    status: Synced

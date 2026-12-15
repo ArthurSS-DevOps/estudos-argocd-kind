@@ -1,29 +1,18 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  annotations:
-    kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"grafana-ingress","namespace":"monitoring"},"spec":{"ingressClassName":"nginx","rules":[{"host":"grafana.local","http":{"paths":[{"backend":{"service":{"name":"monitor-grafana","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
-  creationTimestamp: "2026-12-13T09:44:51Z"
-  generation: 1
   name: grafana-ingress
   namespace: monitoring
-  resourceVersion: "12456"
-  uid: 2bceb31d-a6fb-429a-b81f-ed156481de5d
 spec:
   ingressClassName: nginx
   rules:
-  - host: grafana.local
-    http:
-      paths:
-      - backend:
-          service:
-            name: monitor-grafana
-            port:
-              number: 80
-        path: /
-        pathType: Prefix
-status:
-  loadBalancer:
-    ingress:
-    - hostname: localhost
+    - host: grafana.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: monitor-grafana
+                port:
+                  number: 80
