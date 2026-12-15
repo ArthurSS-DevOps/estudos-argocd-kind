@@ -1,0 +1,40 @@
+name: Bootstrap Cluster Kind (GitOps)
+
+on:
+  workflow_dispatch:
+    inputs:
+      recreate_cluster:
+        description: "Recriar o cluster do zero?"
+        type: boolean
+        default: false
+  push:
+    branches: [ "main" ]
+    paths:
+      - "kind-3nodes.yaml"
+      - "infra/**"
+      - "argocd/**"
+      - "scripts/bootstrap.sh"
+
+jobs:
+  bootstrap-local:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Validar ferramentas e acesso ao Docker Desktop
+        run: |
+          for bin in docker kind kubectl helm; do
+            command -v "$bin" >/dev/null || { echo "Falta instalar: $bin"; exit 1; }
+          done
+          docker context show
+          docker ps
+
+      - name: Subir cluster e stack GitOps/Observabilidade
+        run: ./scripts/bootstrap.sh "${{ inputs.recreate_cluster || 'false' }}"
+
+      - name: Verificar status final do cluster
+        run: |
+          kubectl get nodes
+          kubectl get ingress -A
+          kubectl get applications -n argocd
