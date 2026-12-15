@@ -36,8 +36,8 @@ kubectl wait --namespace argocd \
 # 3. Monitoramento (Prometheus + Grafana + Alertmanager) via Helm
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
-helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
-  --namespace monitoring --create-namespace --wait
+helm upgrade --install monitor prometheus-community/kube-prometheus-stack \
+  --namespace monitoring --create-namespace --wait --timeout 10m
 
 # 4. Aplica os manifestos versionados em infra/ e argocd/
 if [ -d "infra" ] && find infra -type f \( -name "*.yaml" -o -name "*.yml" \) | grep -q .; then
