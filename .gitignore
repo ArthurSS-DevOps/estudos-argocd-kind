@@ -1,0 +1,5 @@
+.env
+copilot/.env
+copilot/.venv/
+**/__pycache__/
+*.pyc
