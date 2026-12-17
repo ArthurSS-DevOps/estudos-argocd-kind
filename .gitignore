@@ -3,3 +3,18 @@ copilot/.env
 copilot/.venv/
 **/__pycache__/
 *.pyc
+evolution/.env
+
+# Segredos e ambiente
+.env
+*.env
+copilot/.env
+*.pem
+*.key
+*kubeconfig*
+
+# Python / caches
+.venv/
+copilot/.venv/
+__pycache__/
+*.pyc
